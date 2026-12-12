@@ -72,19 +72,47 @@ Olostep parsers are not used.
 
 Without these, SourceProof could not read supplier pages, find independent sources or judge a single claim: it has no other scraper, search engine or language model.
 
-## Run it locally
+## How to install
 
-You need Node.js 22.9 or newer, a MongoDB database (a free MongoDB Atlas cluster works) and an Olostep API key.
+### 1. What you need
+
+- **Node.js 22.9 or newer** (includes npm). Check with `node --version`.
+- **A MongoDB database.** A free MongoDB Atlas cluster works. In Atlas, open *Network Access* and allow your computer's IP address (or `0.0.0.0/0` while testing).
+- **An Olostep API key** from your Olostep dashboard.
+
+### 2. Get the code
+
+```bash
+git clone <this-repository-url> sourceproof
+cd sourceproof
+```
+
+Or download the ZIP from the repository page, unzip it and open a terminal in that folder.
+
+### 3. Install the packages and build the web app
 
 ```bash
 npm install
 npm run build
+```
+
+`npm install` installs the server packages. `npm run build` installs the web app's packages and builds it into `web/dist`, which the server then serves.
+
+### 4. Add your keys
+
+Copy the example settings file:
+
+```bash
 cp .env.example .env
 ```
 
-On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`.
+On Windows PowerShell:
 
-Fill in `.env`:
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `.env` in a text editor and fill it in:
 
 | Variable | Meaning |
 |---|---|
@@ -95,21 +123,57 @@ Fill in `.env`:
 | `PORT` | Server port (default 8787) |
 | `NODE_ENV` | Set to `production` when deployed, so the login cookie is sent over HTTPS only |
 
-Then start the server and open http://localhost:8787:
+`.env` is git-ignored. Never commit it.
+
+## How to run
+
+### Start the app
 
 ```bash
 npm start
 ```
 
-Create an account in the app. Everything except the landing page and shared reports needs one.
+When you see `SourceProof API on http://localhost:8787`, open http://localhost:8787 in your browser.
 
-For frontend work with hot reload, run `npm run server` and `npm run dev:web` in two terminals, then open http://localhost:5173.
+### First use
 
-Other scripts:
+1. Click **Sign up free** and create an account. Everything except the landing page and shared reports needs one.
+2. **Verify a supplier:** paste a supplier website or marketplace page (for example an Alibaba storefront) and click **Verify supplier**. The live log shows every Olostep call. The report is ready in about 1 to 2 minutes.
+3. **Find suppliers:** switch to the *Find suppliers* tab, type a product, and optionally a quantity, target price and country. You get 10 ranked suppliers per page; click **Find 10 more suppliers** for the next page.
+4. From a report you can write an inquiry, check certificates, watch the supplier, or share the report. In *Your history*, tick 2 or 3 checks to compare them.
+
+To stop the server, press `Ctrl+C` in the terminal.
+
+### Development mode
+
+For frontend work with hot reload, run these in two terminals, then open http://localhost:5173:
+
+```bash
+npm run server
+```
+
+```bash
+npm run dev:web
+```
+
+The web dev server forwards `/api` calls to the server on port 8787.
+
+### Command-line scripts
 
 - `npm run verify -- <supplier-url>` runs one full check from the command line and saves the result to `spike-output/`.
 - `npm run test:cache` makes the same scrape twice and shows that the second one is served from the cache.
 - `npm run claim -- <email>` moves checks made before accounts existed into that account's history.
+
+### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `querySrv ECONNREFUSED` when connecting to MongoDB | Your network's DNS cannot resolve Atlas addresses. The server already switches to public DNS (8.8.8.8, 1.1.1.1); if it still fails, try another network. |
+| `MongoServerSelectionError` or a TLS error | Your IP address is not allowed in Atlas *Network Access*. Add it and wait a minute. |
+| `npm error code EALLOWSCRIPTS` during `npm run build` | An `allow-scripts` line in your own user `~/.npmrc` is rejected by npm 12. Remove that line, or run the build with a clean user config. |
+| "Stopped: today's 1500-credit cap was reached." | Raise `MAX_CREDITS_PER_DAY` in `.env` and restart, or wait until the next day (UTC). |
+| "Stopped: this run reached its 250-credit cap." | Raise `MAX_CREDITS_PER_RUN` in `.env` and restart. |
+| Port 8787 already in use | Set another `PORT` in `.env`. |
 
 ## Rules the code follows
 
