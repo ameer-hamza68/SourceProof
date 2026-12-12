@@ -1,11 +1,22 @@
-# SourceProof
+<div align="center">
 
-SourceProof checks what an overseas supplier says about itself against independent sources, so small importers and online sellers can see the evidence before they send a deposit.
+<h1>SourceProof</h1>
 
-- Live demo: _not deployed yet (link added after deploy)_
-- Demo video: _not recorded yet (link added after recording)_
+<p>SourceProof checks what an overseas supplier says about itself against independent sources,<br />so small importers and online sellers can see the evidence before they send a deposit.</p>
 
-![A SourceProof report: evidence score 28 of 100, one claim contradicted, and a list of what to ask before paying](docs/result-page.jpg)
+<p>Live demo: <em>not deployed yet</em> &nbsp;·&nbsp; Demo video: <em>not recorded yet</em></p>
+
+<img src="docs/landing.png" alt="SourceProof home page: 'Check a supplier before you send money', with a sample report showing a trust score of 28 out of 100 and a contradicted factory-size claim" width="900" />
+
+</div>
+
+## Introduction
+
+Buying from a supplier you have never met is a leap of faith. A supplier page can say anything: "manufacturer", "ISO 9001", "10,000 m² factory", "exports to 50 countries". Checking each claim by hand takes hours of searching registers, directories and reviews, often in another language.
+
+SourceProof does that work for you. Paste a supplier's website or marketplace page, and in about two minutes you get a report that shows, claim by claim, what independent sources say. Every verdict links to its source and quotes it word for word, and the quote is checked in code. When nothing can be confirmed, the report says so and tells you which documents to ask for.
+
+It works for suppliers in any country. It can also find suppliers for a product, write an inquiry in the supplier's own language, check certificates, watch a supplier for changes, and let you share or compare reports. All web reading, searching and reasoning is done by [Olostep](https://www.olostep.com).
 
 ## The problem
 
