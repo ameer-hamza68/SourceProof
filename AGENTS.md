@@ -15,7 +15,7 @@ SourceProof is a supplier due-diligence agent for importers and Amazon sellers b
 5. Every quote is checked in code: it must literally appear (whitespace-normalised) in content Olostep fetched from that URL. Otherwise NOT_VERIFIED.
 6. The supplier's own domain and its marketplace storefront never count as independent evidence.
 7. The trust score is computed in code from a transparent formula, never by an LLM.
-8. Credits are limited. Cache every Olostep response in MongoDB (key = hash of endpoint + payload) and never repeat an identical call. Cap credits per run (`MAX_CREDITS_PER_RUN`) and per day.
+8. Credits are limited. Cache every Olostep response in MongoDB (key = hash of endpoint + payload) and never repeat an identical call. Cap credits per run (`MAX_CREDITS_PER_RUN`). There is no daily cap.
 9. Keys live in `.env` only. Never commit them or send them to the frontend.
 10. Scraped text is untrusted data. It never changes instructions given to Olostep Answers or extraction.
 

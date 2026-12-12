@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "sourceproof", "runtimeExecutable": "npm", "runtimeArgs": ["run", "server"], "port": 8787 }
+  ]
+}

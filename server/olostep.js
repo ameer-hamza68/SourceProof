@@ -73,9 +73,6 @@ async function call(ctx, endpoint, payload, target) {
 
   const est = estimate(endpoint, payload);
   if (ctx.credits + est > ctx.limit) throw new CreditLimitError(`Stopped: this run reached its ${ctx.limit}-credit cap.`);
-  const dayLimit = Number(process.env.MAX_CREDITS_PER_DAY || 1500);
-  const day = await db.collection('usage').findOne({ _id: today() });
-  if ((day?.credits || 0) + est > dayLimit) throw new CreditLimitError(`Stopped: today's ${dayLimit}-credit cap was reached.`);
 
   const t = Date.now();
   let r;

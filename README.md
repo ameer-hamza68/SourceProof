@@ -119,7 +119,6 @@ Open `.env` in a text editor and fill it in:
 | `OLOSTEP_API_KEY` | Your Olostep API key |
 | `MONGODB_URI` | MongoDB connection string |
 | `MAX_CREDITS_PER_RUN` | Stop a single check after this many credits (default 250) |
-| `MAX_CREDITS_PER_DAY` | Stop all Olostep calls for the day after this many credits (default 1500) |
 | `PORT` | Server port (default 8787) |
 | `NODE_ENV` | Set to `production` when deployed, so the login cookie is sent over HTTPS only |
 
@@ -171,7 +170,6 @@ The web dev server forwards `/api` calls to the server on port 8787.
 | `querySrv ECONNREFUSED` when connecting to MongoDB | Your network's DNS cannot resolve Atlas addresses. The server already switches to public DNS (8.8.8.8, 1.1.1.1); if it still fails, try another network. |
 | `MongoServerSelectionError` or a TLS error | Your IP address is not allowed in Atlas *Network Access*. Add it and wait a minute. |
 | `npm error code EALLOWSCRIPTS` during `npm run build` | An `allow-scripts` line in your own user `~/.npmrc` is rejected by npm 12. Remove that line, or run the build with a clean user config. |
-| "Stopped: today's 1500-credit cap was reached." | Raise `MAX_CREDITS_PER_DAY` in `.env` and restart, or wait until the next day (UTC). |
 | "Stopped: this run reached its 250-credit cap." | Raise `MAX_CREDITS_PER_RUN` in `.env` and restart. |
 | Port 8787 already in use | Set another `PORT` in `.env`. |
 
